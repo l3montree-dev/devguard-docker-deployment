@@ -6,6 +6,14 @@ This repository follows DevGuard's shared [versioning policy](VERSIONING.md): it
 
 For API and web frontend changes see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
 
+## [v1.20.1] — 2026-12-07
+
+### Changed
+
+- Bumped default DevGuard image versions: `devguard` / `postgresql` / `kratos` to `v1.20.2`, `devguard-web` to `v1.20.3`
+
+---
+
 ## [v1.20.0] — 2026-11-25
 
 ### Changed
