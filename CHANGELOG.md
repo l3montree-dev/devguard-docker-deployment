@@ -6,6 +6,22 @@ This repository follows DevGuard's shared [versioning policy](VERSIONING.md): it
 
 For API and web frontend changes see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
 
+## [v1.21.0] — 2026-12-23
+
+### Changed
+
+- Bumped default DevGuard image versions: `devguard` to `v1.21.0`, `devguard-web` to `v1.21.0`
+- New setups show the email verification screen after sign up and profile changes if `KRATOS_VERIFICATION_ENABLED=true`. The guided setup downloads the Kratos config with these hooks and keeps an existing `kratos.yml`, so existing deployments have to copy the `show_verification_ui` hooks from [`kratos.example.yml`](https://github.com/l3montree-dev/devguard/blob/main/.kratos/kratos.example.yml) themselves.
+
+### Upgrade notes
+
+- **Back up the database before upgrading.** Several API migrations rewrite or delete existing data, e.g. compliance postures, VEX rules, labels and ticket thresholds. This release also contains breaking API changes, see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
+- Run `docker compose pull` before restarting: `KRATOS_TAG` stays at `v26.2.0`, but the tag points to a newer build.
+- **GitHub integration:** `compose.yaml` does not configure it. If you added it to the `devguard-api` service yourself, enable `Request user authorization (OAuth) during installation` in your GitHub App and set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, otherwise connecting an installation fails. `GITHUB_WEBHOOK_SECRET` is now required, without it all GitHub webhooks are rejected. See [Create a GitHub App for Self-Hosted DevGuard](https://docs.devguard.org/how-to-guides/integrations/github/self-hosted-github-app/).
+- The exploitability exchange stays off, because `compose.yaml` does not set `INSTANCE_PRIVATE_KEY_PATH`. Without it, no VEX rules are shared with other instances and no shared VEX datasets are downloaded.
+
+---
+
 ## [v1.20.2] — 2026-12-07
 
 ### Changed
